@@ -20,3 +20,17 @@ brew upgrade --cask --greedy pagie
 ```
 
 To remove the app and keep your library, quit Pagie and run `brew uninstall --cask pagie`.
+
+## Standalone CLI
+
+To connect Chrome or the web reader to a local assistant without the Mac app, install [Pagie Bridge](https://pagie.app/en/guide/#cli) on an Apple silicon Mac running macOS 14 or later.
+
+```sh
+brew install --cask chenqing/tap/pagie-bridge
+```
+
+Run `pagie-bridge status` to list local assistants. Run `pagie-bridge start` to start the bridge in Terminal, follow the pairing prompt, and keep the window open. Type `quit` to stop. If Pagie or another bridge is already listening on port 19647, use that instance or stop it first.
+
+Homebrew installs the command without registering a login item. If you also used the standalone installer, `command -v pagie-bridge` shows which copy your shell runs. The Homebrew copy is at `$(brew --prefix)/bin/pagie-bridge`.
+
+Use `brew upgrade --cask pagie-bridge` to update or `brew uninstall --cask pagie-bridge` to remove the Homebrew copy. These commands leave any separately installed login service alone.
