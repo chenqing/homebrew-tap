@@ -1,6 +1,6 @@
 cask "pagie-bridge" do
-  version "0.33.110,221"
-  sha256 "c16da80eefa56838d4d88852b5d2d97e98276d10f2a58be4cb27d7f089c0cad8"
+  version "0.33.111,222"
+  sha256 "05f7bd7e149a9aed7cd80d48c33be9cbc34356c57061a52abd3d8b4edd80324f"
 
   url "https://dl.pagie.app/Pagie-Bridge-#{version.csv.first}-#{version.csv.second}-arm64.zip?release=#{version.csv.second}"
   name "Pagie Bridge"
