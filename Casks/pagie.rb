@@ -1,6 +1,6 @@
 cask "pagie" do
-  version "0.33.119,230"
-  sha256 "e29a3f97549e053b7a87ffbd2eb4231c1b00712e71a246fc774dd55e40501ffc"
+  version "0.33.120,231"
+  sha256 "db9c85e073fdff8a384ef5fde53dcd7c091d30fde1553763af7d6ab799a45812"
 
   url "https://dl.pagie.app/Pagie-#{version.csv.first}-#{version.csv.second}-arm64.dmg"
   name "Pagie"
