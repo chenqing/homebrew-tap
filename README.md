@@ -1,4 +1,18 @@
-# Pagie for macOS
+# Homebrew casks for macOS
+
+## DUNE
+
+[DUNE](https://github.com/chenqing/DUNE) shows coding agent quotas and tasks in the menu bar. It runs on Apple silicon and Intel Macs with macOS 14 or later.
+
+```sh
+brew install --cask chenqing/tap/dune
+```
+
+Open DUNE from Applications. The [cask](Casks/dune.rb) verifies the SHA-256 of the signed universal DMG from [GitHub Releases](https://github.com/chenqing/DUNE/releases/latest).
+
+Quit DUNE before running `brew upgrade --cask chenqing/tap/dune` or `brew uninstall --cask chenqing/tap/dune`.
+
+## Pagie
 
 Install [Pagie](https://pagie.app/) on an Apple silicon Mac running macOS 14 or later with [Homebrew](https://brew.sh/).
 
@@ -10,7 +24,7 @@ Open Pagie from Applications. The cask installs the same signed and notarized ap
 
 If Pagie is already in Applications, you can keep using its built-in updater. To let Homebrew manage an existing copy of the same official release, quit Pagie and run `brew install --cask --adopt chenqing/tap/pagie`.
 
-## Update or uninstall
+### Update or uninstall
 
 Check for updates in Pagie, or quit the app and run the following commands to update with Homebrew.
 
@@ -21,7 +35,7 @@ brew upgrade --cask --greedy pagie
 
 To remove the app and keep your library, quit Pagie and run `brew uninstall --cask pagie`.
 
-## Standalone CLI
+### Standalone CLI
 
 To connect Chrome or the web reader to a local assistant without the Mac app, install [Pagie Bridge](https://pagie.app/en/guide/#cli) on an Apple silicon Mac running macOS 14 or later.
 
