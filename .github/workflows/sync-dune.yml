@@ -1,0 +1,43 @@
+name: Sync DUNE cask
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "13,43 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-dune
+
+jobs:
+  sync:
+    if: github.repository == 'chenqing/homebrew-tap' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+      - name: Test updater
+        run: python3 -m unittest discover -s scripts -v
+      - name: Verify the latest stable release and update DUNE
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 scripts/sync_dune.py
+          if git diff --quiet -- Casks/dune.rb; then
+            echo "DUNE is already current." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git diff --check -- Casks/dune.rb
+          ruby -c Casks/dune.rb
+          git diff -- Casks/dune.rb
+          version=$(awk -F'"' '/^  version / { print $2 }' Casks/dune.rb)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Update DUNE to $version" -- Casks/dune.rb
+          git push origin HEAD:main
+          echo "Updated DUNE to $version." >> "$GITHUB_STEP_SUMMARY"

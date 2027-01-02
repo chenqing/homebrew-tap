@@ -12,6 +12,12 @@ Open DUNE from Applications. The [cask](Casks/dune.rb) verifies the SHA-256 of t
 
 Quit DUNE before running `brew upgrade --cask chenqing/tap/dune` or `brew uninstall --cask chenqing/tap/dune`.
 
+### Release sync
+
+[Sync DUNE cask](https://github.com/chenqing/homebrew-tap/actions/workflows/sync-dune.yml) checks the latest stable DUNE release every 30 minutes and on request. The DUNE release script requests a sync immediately after publishing. The workflow verifies the universal DMG against GitHub’s asset digests and the published checksum before changing `Casks/dune.rb`.
+
+To recheck the current download or retry a failed update, run `gh workflow run sync-dune.yml -R chenqing/homebrew-tap`. A repeated version with a different DMG requires a new release.
+
 ## Pagie
 
 Install [Pagie](https://pagie.app/) on an Apple silicon Mac running macOS 14 or later with [Homebrew](https://brew.sh/).
